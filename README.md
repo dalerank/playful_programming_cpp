@@ -4,7 +4,7 @@ A collection of articles about C++ written not the way they teach it at universi
 
 The focus is on ideas first: generic programming, overload design, algorithm thinking. Each chapter is available in both Russian and English.
 
-**New:** [Overloads (RU/EN)](playfull_programming_chapter_2-1_overloads_ru.md)
+**New:** [Overload Generalization (RU/EN)](playfull_programming_chapter_2-2_overload_generalization_ru.md)
 
 ---
 
@@ -19,6 +19,7 @@ The focus is on ideas first: generic programming, overload design, algorithm thi
 | 1.5 | Computational Basis | [RU](playfull_programming_chapter_1-5_computational_basis_ru.md) | [EN](playfull_programming_chapter_1-5_computational_basis_en.md) |
 | 1.6 | Regularity | [RU](playfull_programming_chapter_1-6_regularity_ru.md) | [EN](playfull_programming_chapter_1-6_regularity_en.md) |
 | 2.1 | Overloads | [RU](playfull_programming_chapter_2-1_overloads_ru.md) | [EN](playfull_programming_chapter_2-1_overloads_en.md) |
+| 2.2 | Overload Generalization | [RU](playfull_programming_chapter_2-2_overload_generalization_ru.md) | [EN](playfull_programming_chapter_2-2_overload_generalization_en.md) |
 | 3 | Concepts and Constraints | [RU](playfull_programming_chapter_3_requires_ru.md) | [EN](playfull_programming_chapter_3_requires_en.md) |
 | 4 | History of Concepts | [RU](playfull_programming_chapter_4_history_ru.md) | [EN](playfull_programming_chapter_4_history_en.md) |
 | 5 | Concept Hierarchy | [RU](playfull_programming_chapter_5_hierarhy_ru.md) | [EN](playfull_programming_chapter_5_hierarhy_en.md) |
@@ -27,7 +28,7 @@ The focus is on ideas first: generic programming, overload design, algorithm thi
 
 ### Examples (C++)
 
-Runnable snippets from chapters 1.1-1.6, 2.1 live under [`examples/`](examples/README.md) (RU and EN folders). Build with `/std:c++20` or `-std=c++20`.
+Runnable snippets from chapters 1.1-1.6, 2.1-2.2 live under [`examples/`](examples/README.md) (RU and EN folders). Build with `/std:c++20` or `-std=c++20`.
 
 ---
 
@@ -107,6 +108,17 @@ Runnable snippets from chapters 1.1-1.6, 2.1 live under [`examples/`](examples/R
 - `pow_fast_careful`: reordering squaring to protect custom types from UB and domain overflows
 - How operator overloads and templates bind abstract algorithms to concrete types
 
+### Chapter 2.2. Overload Generalization
+
+- Mobile game stall: five-second level load from allocations in string comparison overloads
+- Negative exponents, integer truncation, and why naive `T{1} / x` fails outside scalar math
+- The neutral element problem: why algorithms should not guess identity (`identity(T)`, SGI STL history)
+- Passing identity from outside: `std::accumulate`, `std::ranges::fold_left`, and STL algorithm contracts
+- Extracting operations: turning `power` into an accumulate fold over arbitrary binary monoids
+- Overload set design: why `std::string` needs `const char*` overloads to eliminate heap allocation
+- 124 ms vs 9.8 ms on one million string comparisons; measuring the hidden cost of "convenient" signatures
+- Quizzes on type-driven algorithms and the QA engineer in a bar analogy
+
 ### Chapter 3. Concepts and Constraints
 
 - Why SFINAE error messages are unreadable and what concepts do to fix that
@@ -179,7 +191,7 @@ Topics covered: kinds and genera, entities and generalization, value types and e
 
 Сначала идеи: обобщённое программирование, дизайн перегрузок, алгоритмическое мышление. Каждая глава есть на русском и английском.
 
-**Новое:** [Перегрузки (RU/EN)](playfull_programming_chapter_2-1_overloads_ru.md)
+**Новое:** [Обобщение перегрузок (RU/EN)](playfull_programming_chapter_2-2_overload_generalization_ru.md)
 
 ---
 
@@ -194,6 +206,7 @@ Topics covered: kinds and genera, entities and generalization, value types and e
 | 1.5 | Вычислительная база | [RU](playfull_programming_chapter_1-5_computational_basis_ru.md) | [EN](playfull_programming_chapter_1-5_computational_basis_en.md) |
 | 1.6 | Регулярность | [RU](playfull_programming_chapter_1-6_regularity_ru.md) | [EN](playfull_programming_chapter_1-6_regularity_en.md) |
 | 2.1 | Перегрузки | [RU](playfull_programming_chapter_2-1_overloads_ru.md) | [EN](playfull_programming_chapter_2-1_overloads_en.md) |
+| 2.2 | Обобщение перегрузок | [RU](playfull_programming_chapter_2-2_overload_generalization_ru.md) | [EN](playfull_programming_chapter_2-2_overload_generalization_en.md) |
 | 3 | Концепты и ограничения | [RU](playfull_programming_chapter_3_requires_ru.md) | [EN](playfull_programming_chapter_3_requires_en.md) |
 | 4 | История концептов | [RU](playfull_programming_chapter_4_history_ru.md) | [EN](playfull_programming_chapter_4_history_en.md) |
 | 5 | Иерархия концептов | [RU](playfull_programming_chapter_5_hierarhy_ru.md) | [EN](playfull_programming_chapter_5_hierarhy_en.md) |
@@ -202,7 +215,7 @@ Topics covered: kinds and genera, entities and generalization, value types and e
 
 ### Примеры (C++)
 
-Сниппеты из глав 1.1-1.6, 2.1 лежат в [`examples/`](examples/README.md) (папки RU и EN). Сборка: `/std:c++20` или `-std=c++20`.
+Сниппеты из глав 1.1-1.6, 2.1-2.2 лежат в [`examples/`](examples/README.md) (папки RU и EN). Сборка: `/std:c++20` или `-std=c++20`.
 
 ---
 
@@ -281,6 +294,17 @@ Topics covered: kinds and genera, entities and generalization, value types and e
 - Ассоциативность, нейтральный элемент (`T{1}` против единичной матрицы и `Fixed`) и лишний квадрат
 - `pow_fast_careful`: перестановка вычислений для защиты пользовательских типов от переполнения и UB
 - Как перегрузка операторов вместе с шаблонами связывает абстрактный алгоритм с конкретными типами
+
+### Глава 2.2. Обобщение перегрузок
+
+- Зависание на загрузке уровня: аллокации при сравнении строк после «удобного» рефакторинга
+- Отрицательные показатели, деление нацело и почему `T{1} / x` ломается за пределами чисел
+- Проблема нейтрального элемента: почему алгоритм не должен угадывать единицу (`identity(T)`, история SGI STL)
+- Передача нейтрали снаружи: дизайн `std::accumulate`, `std::ranges::fold_left` и контракт алгоритмов STL
+- Вынос операции: превращение `power` в свёртку над произвольным моноидом
+- Проектирование набора перегрузок: зачем `std::string` нужны перегрузки под `const char*` против лишних аллокаций
+- 124 мс против 9,8 мс на миллионе сравнений; измерение скрытой цены «удобной» сигнатуры
+- Задачки на алгоритмы от типов и анекдот про тестировщика в баре
 
 ### Глава 3. Концепты и ограничения
 

@@ -145,3 +145,19 @@ C++ snippets extracted from published chapters. Build with /std:c++20 (MSVC) or 
 - [05_pow_fast.cpp](chapter_2-1_overloads_ru/05_pow_fast.cpp): from playfull_programming_chapter_2-1_overloads_ru.md
 - [06_pow_fast_careful.cpp](chapter_2-1_overloads_ru/06_pow_fast_careful.cpp): from playfull_programming_chapter_2-1_overloads_ru.md
 - [07_Mat2.cpp](chapter_2-1_overloads_ru/07_Mat2.cpp): from playfull_programming_chapter_2-1_overloads_ru.md
+
+## [chapter_2-2_overload_generalization_en](chapter_2-2_overload_generalization_en/)
+
+- [00_power.cpp](chapter_2-2_overload_generalization_en/00_power.cpp): from playfull_programming_chapter_2-2_overload_generalization_en.md
+- [01_Fixed.cpp](chapter_2-2_overload_generalization_en/01_Fixed.cpp): from playfull_programming_chapter_2-2_overload_generalization_en.md
+- [02_power.cpp](chapter_2-2_overload_generalization_en/02_power.cpp): from playfull_programming_chapter_2-2_overload_generalization_en.md
+- [04_eq_only_string.cpp](chapter_2-2_overload_generalization_en/04_eq_only_string.cpp): from playfull_programming_chapter_2-2_overload_generalization_en.md
+- [05_Fixed.cpp](chapter_2-2_overload_generalization_en/05_Fixed.cpp): from playfull_programming_chapter_2-2_overload_generalization_en.md
+
+## [chapter_2-2_overload_generalization_ru](chapter_2-2_overload_generalization_ru/)
+
+- [00_power.cpp](chapter_2-2_overload_generalization_ru/00_power.cpp): from playfull_programming_chapter_2-2_overload_generalization_ru.md
+- [01_Fixed.cpp](chapter_2-2_overload_generalization_ru/01_Fixed.cpp): from playfull_programming_chapter_2-2_overload_generalization_ru.md
+- [02_power.cpp](chapter_2-2_overload_generalization_ru/02_power.cpp): from playfull_programming_chapter_2-2_overload_generalization_ru.md
+- [04_eq_only_string.cpp](chapter_2-2_overload_generalization_ru/04_eq_only_string.cpp): from playfull_programming_chapter_2-2_overload_generalization_ru.md
+- [05_Fixed.cpp](chapter_2-2_overload_generalization_ru/05_Fixed.cpp): from playfull_programming_chapter_2-2_overload_generalization_ru.md
