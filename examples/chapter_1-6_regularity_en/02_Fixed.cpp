@@ -1,5 +1,5 @@
 // Example from: playfull_programming_chapter_1-6_regularity_en.md
-// Source line: 100
+// Source line: 140
 // Build (MSVC): cl /std:c++20 /EHsc /nologo 02_Fixed.cpp
 // Build (clang): clang++ -std=c++20 -Wall -o 02_Fixed 02_Fixed.cpp
 

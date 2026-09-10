@@ -73,6 +73,46 @@ Now skim `Enemy` again: notice that congruence actually holds for it? Two enemie
 
 What is broken in this class is something else: copies are dependent through a pointer, and after looting one copy you zero out the pockets of all the others. A good counterexample is `FixedOrdered` from the previous chapter, whose entire state is one 32-bit field `raw`; it turns out regular immediately with no extra effort, and the pair `Enemy` versus `Fixed` is a convenient place to see how one differs from the other.
 
+```text
+===================================================================
+MEMORY LAYOUT: IRREGULAR TYPE VS REGULAR TYPE
+===================================================================
+
+1. Irregular Enemy (heap Loot*, shallow copy):
+
+   Stack:                                 Heap:
+  ┌─────────────────────────┐            ┌─────────────────────────┐
+  │ enemy1                  │            │ Loot                    │
+  │   id_   = 1             │            │   gold = 100            │
+  │   loot_ = 0x5000 ───────┼───────────►│   ammo = 30             │
+  └─────────────────────────┘            │   address: 0x5000       │
+                                         └─────────────────────────┘
+  ┌─────────────────────────┐                         ▲
+  │ enemy2 (copy of enemy1) │                         │
+  │   id_   = 1             │                         │
+  │   loot_ = 0x5000 ───────┼─────────────────────────┘
+  └─────────────────────────┘      Two objects share one Loot:
+                                   enemy2.loot_->gold = 0
+                                   empties gold for enemy1 too!
+
+-------------------------------------------------------------------
+
+2. Regular Enemy (value Loot, independent copy):
+
+   Stack:
+  ┌─────────────────────────┐      ┌─────────────────────────┐
+  │ enemy1                  │      │ enemy2 (copy of enemy1) │
+  │   id   = 1              │      │   id   = 1              │
+  │   dmg  = 40             │      │   dmg  = 40             │
+  │   loot = {100, 30}      │      │   loot = {100, 30}      │
+  │     gold = 100          │      │     gold = 100          │
+  │     ammo = 30           │      │     ammo = 30           │
+  └─────────────────────────┘      └─────────────────────────┘
+
+   Copies are completely independent: no shared heap data,
+   mutating enemy2 has zero effect on enemy1, equality checks values.
+```
+
 ## Where the word itself came from
 
 It is strange, generally speaking, that such an obvious thing needed a separate term, because while you write your own code you are unlikely to stop and think about making your classes regular. You wrote `Enemy`, wrote `==` for it, and know perfectly well what the operator does inside. But all of that is needed by people who write code that has never seen your types and still has to work with them.

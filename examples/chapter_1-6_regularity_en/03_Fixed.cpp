@@ -1,5 +1,5 @@
 // Example from: playfull_programming_chapter_1-6_regularity_en.md
-// Source line: 183
+// Source line: 223
 // Build (MSVC): cl /std:c++20 /EHsc /nologo 03_Fixed.cpp
 // Build (clang): clang++ -std=c++20 -Wall -o 03_Fixed 03_Fixed.cpp
 
@@ -31,7 +31,7 @@ struct ReplayHeader {
     int         tick;
     std::string winner;
 
-    // Here the order is purely structural: map ? tick ? winner.
+    // Here the order is purely structural: map → tick → winner.
     // Match records have no semantic order; nobody can say
     // which replay is "greater", but for std::set and std::map it is enough.
     auto operator<=>(const ReplayHeader&) const = default;
