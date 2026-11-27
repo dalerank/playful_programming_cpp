@@ -161,3 +161,25 @@ C++ snippets extracted from published chapters. Build with /std:c++20 (MSVC) or 
 - [02_power.cpp](chapter_2-2_overload_generalization_ru/02_power.cpp): from playfull_programming_chapter_2-2_overload_generalization_ru.md
 - [04_eq_only_string.cpp](chapter_2-2_overload_generalization_ru/04_eq_only_string.cpp): from playfull_programming_chapter_2-2_overload_generalization_ru.md
 - [05_Fixed.cpp](chapter_2-2_overload_generalization_ru/05_Fixed.cpp): from playfull_programming_chapter_2-2_overload_generalization_ru.md
+
+## [chapter_2-3_good_overloads_en](chapter_2-3_good_overloads_en/)
+
+- [00_Decibels.cpp](chapter_2-3_good_overloads_en/00_Decibels.cpp): from playfull_programming_chapter_2-3_good_overloads_en.md
+- [01_set_option.cpp](chapter_2-3_good_overloads_en/01_set_option.cpp): from playfull_programming_chapter_2-3_good_overloads_en.md
+- [02_write_to_log.cpp](chapter_2-3_good_overloads_en/02_write_to_log.cpp): from playfull_programming_chapter_2-3_good_overloads_en.md
+- [03_Vec.cpp](chapter_2-3_good_overloads_en/03_Vec.cpp): from playfull_programming_chapter_2-3_good_overloads_en.md
+- [04_Gate.cpp](chapter_2-3_good_overloads_en/04_Gate.cpp): from playfull_programming_chapter_2-3_good_overloads_en.md
+- [05_SaveFile.cpp](chapter_2-3_good_overloads_en/05_SaveFile.cpp): from playfull_programming_chapter_2-3_good_overloads_en.md
+- [06_Unit.cpp](chapter_2-3_good_overloads_en/06_Unit.cpp): from playfull_programming_chapter_2-3_good_overloads_en.md
+- [07_example_null_string.cpp](chapter_2-3_good_overloads_en/07_example_null_string.cpp): from playfull_programming_chapter_2-3_good_overloads_en.md
+
+## [chapter_2-3_good_overloads_ru](chapter_2-3_good_overloads_ru/)
+
+- [00_Decibels.cpp](chapter_2-3_good_overloads_ru/00_Decibels.cpp): from playfull_programming_chapter_2-3_good_overloads_ru.md
+- [01_set_option.cpp](chapter_2-3_good_overloads_ru/01_set_option.cpp): from playfull_programming_chapter_2-3_good_overloads_ru.md
+- [02_write_to_log.cpp](chapter_2-3_good_overloads_ru/02_write_to_log.cpp): from playfull_programming_chapter_2-3_good_overloads_ru.md
+- [03_Vec.cpp](chapter_2-3_good_overloads_ru/03_Vec.cpp): from playfull_programming_chapter_2-3_good_overloads_ru.md
+- [04_Gate.cpp](chapter_2-3_good_overloads_ru/04_Gate.cpp): from playfull_programming_chapter_2-3_good_overloads_ru.md
+- [05_SaveFile.cpp](chapter_2-3_good_overloads_ru/05_SaveFile.cpp): from playfull_programming_chapter_2-3_good_overloads_ru.md
+- [06_Unit.cpp](chapter_2-3_good_overloads_ru/06_Unit.cpp): from playfull_programming_chapter_2-3_good_overloads_ru.md
+- [07_example_null_string.cpp](chapter_2-3_good_overloads_ru/07_example_null_string.cpp): from playfull_programming_chapter_2-3_good_overloads_ru.md

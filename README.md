@@ -4,7 +4,7 @@ A collection of articles about C++ written not the way they teach it at universi
 
 The focus is on ideas first: generic programming, overload design, algorithm thinking. Each chapter is available in both Russian and English.
 
-**New:** [Overload Generalization (RU/EN)](playfull_programming_chapter_2-2_overload_generalization_ru.md)
+**New:** [Good Overloads (RU/EN)](playfull_programming_chapter_2-3_good_overloads_ru.md)
 
 ---
 
@@ -20,7 +20,7 @@ The focus is on ideas first: generic programming, overload design, algorithm thi
 | 1.6 | Regularity | [RU](playfull_programming_chapter_1-6_regularity_ru.md) | [EN](playfull_programming_chapter_1-6_regularity_en.md) |
 | 2.1 | Overloads | [RU](playfull_programming_chapter_2-1_overloads_ru.md) | [EN](playfull_programming_chapter_2-1_overloads_en.md) |
 | 2.2 | Overload Generalization | [RU](playfull_programming_chapter_2-2_overload_generalization_ru.md) | [EN](playfull_programming_chapter_2-2_overload_generalization_en.md) |
-| 3 | Concepts and Constraints | [RU](playfull_programming_chapter_3_requires_ru.md) | [EN](playfull_programming_chapter_3_requires_en.md) |
+| 2.3 | Good Overloads | [RU](playfull_programming_chapter_2-3_good_overloads_ru.md) | [EN](playfull_programming_chapter_2-3_good_overloads_en.md) |
 | 4 | History of Concepts | [RU](playfull_programming_chapter_4_history_ru.md) | [EN](playfull_programming_chapter_4_history_en.md) |
 | 5 | Concept Hierarchy | [RU](playfull_programming_chapter_5_hierarhy_ru.md) | [EN](playfull_programming_chapter_5_hierarhy_en.md) |
 | 6 | Constraints Revisited | [RU](playfull_programming_chapter_6_again_requires_ru.md) | [EN](playfull_programming_chapter_6_again_requires_en.md) |
@@ -28,7 +28,7 @@ The focus is on ideas first: generic programming, overload design, algorithm thi
 
 ### Examples (C++)
 
-Runnable snippets from chapters 1.1-1.6, 2.1-2.2 live under [`examples/`](examples/README.md) (RU and EN folders). Build with `/std:c++20` or `-std=c++20`.
+Runnable snippets from chapters 1.1-1.6, 2.1-2.3 live under [`examples/`](examples/README.md) (RU and EN folders). Build with `/std:c++20` or `-std=c++20`.
 
 ---
 
@@ -119,14 +119,16 @@ Runnable snippets from chapters 1.1-1.6, 2.1-2.2 live under [`examples/`](exampl
 - 124 ms vs 9.8 ms on one million string comparisons; measuring the hidden cost of "convenient" signatures
 - Quizzes on type-driven algorithms and the QA engineer in a bar analogy
 
-### Chapter 3. Concepts and Constraints
+### Chapter 2.3. Good Overloads
 
-- Why SFINAE error messages are unreadable and what concepts do to fix that
-- `requires` as a contract: excluding unsuitable candidates before overload resolution even begins
-- Three syntactic forms: leading `requires`, trailing `requires`, and abbreviated function templates (`auto`)
-- Writing and composing custom concepts with `&&` and `||`
-- How the compiler resolves ambiguity between constrained overloads
-- `Cat != cat` example: equality semantics, type safety, and what "same type" actually means
+- A balance tweak from `apply_damage(swordsman, 2)` to `2.0f` silently doubles damage instead of subtracting two hit points
+- Titus Winters' TotW #148 and the Google rule: overload only when the call site reads without knowing which overload fires
+- The ranking ladder: exact match, promotion, standard conversion, user-defined conversion, and where ambiguity begins
+- `set_option("shadow_quality", "high")` landing in the `bool` overload, and the `C4800` warning hidden behind `/Wall`
+- Collapsing a set into one `std::string_view` parameter, and the lifetime price of a non-owning view
+- One meaning, different forms: `push_back(const T&)` vs `push_back(T&&)`, 155 ms vs 9.5 ms on a million asset paths
+- The common contract: Core Guidelines C.163, `open(Gate&)` vs `open(const char*)`, and the magic `bool` in `open_save`
+- `std::basic_string` as a wide but coherent set, and the deleted `nullptr_t` constructor added in C++23
 
 ### Chapter 4. History of Concepts
 
@@ -191,7 +193,7 @@ Topics covered: kinds and genera, entities and generalization, value types and e
 
 Сначала идеи: обобщённое программирование, дизайн перегрузок, алгоритмическое мышление. Каждая глава есть на русском и английском.
 
-**Новое:** [Обобщение перегрузок (RU/EN)](playfull_programming_chapter_2-2_overload_generalization_ru.md)
+**Новое:** [Хорошие перегрузки (RU/EN)](playfull_programming_chapter_2-3_good_overloads_ru.md)
 
 ---
 
@@ -207,7 +209,7 @@ Topics covered: kinds and genera, entities and generalization, value types and e
 | 1.6 | Регулярность | [RU](playfull_programming_chapter_1-6_regularity_ru.md) | [EN](playfull_programming_chapter_1-6_regularity_en.md) |
 | 2.1 | Перегрузки | [RU](playfull_programming_chapter_2-1_overloads_ru.md) | [EN](playfull_programming_chapter_2-1_overloads_en.md) |
 | 2.2 | Обобщение перегрузок | [RU](playfull_programming_chapter_2-2_overload_generalization_ru.md) | [EN](playfull_programming_chapter_2-2_overload_generalization_en.md) |
-| 3 | Концепты и ограничения | [RU](playfull_programming_chapter_3_requires_ru.md) | [EN](playfull_programming_chapter_3_requires_en.md) |
+| 2.3 | Хорошие перегрузки | [RU](playfull_programming_chapter_2-3_good_overloads_ru.md) | [EN](playfull_programming_chapter_2-3_good_overloads_en.md) |
 | 4 | История концептов | [RU](playfull_programming_chapter_4_history_ru.md) | [EN](playfull_programming_chapter_4_history_en.md) |
 | 5 | Иерархия концептов | [RU](playfull_programming_chapter_5_hierarhy_ru.md) | [EN](playfull_programming_chapter_5_hierarhy_en.md) |
 | 6 | И снова ограничения | [RU](playfull_programming_chapter_6_again_requires_ru.md) | [EN](playfull_programming_chapter_6_again_requires_en.md) |
@@ -215,7 +217,7 @@ Topics covered: kinds and genera, entities and generalization, value types and e
 
 ### Примеры (C++)
 
-Сниппеты из глав 1.1-1.6, 2.1-2.2 лежат в [`examples/`](examples/README.md) (папки RU и EN). Сборка: `/std:c++20` или `-std=c++20`.
+Сниппеты из глав 1.1-1.6, 2.1-2.3 лежат в [`examples/`](examples/README.md) (папки RU и EN). Сборка: `/std:c++20` или `-std=c++20`.
 
 ---
 
@@ -306,14 +308,16 @@ Topics covered: kinds and genera, entities and generalization, value types and e
 - 124 мс против 9,8 мс на миллионе сравнений; измерение скрытой цены «удобной» сигнатуры
 - Задачки на алгоритмы от типов и анекдот про тестировщика в баре
 
-### Глава 3. Концепты и ограничения
+### Глава 2.3. Хорошие перегрузки
 
-- Почему сообщения об ошибках SFINAE нечитаемы и как концепты это исправляют
-- `requires` как контракт: исключение неподходящих кандидатов ещё до начала разрешения перегрузок
-- Три синтаксических формы: leading `requires`, trailing `requires` и сокращённые шаблонные функции (`auto`)
-- Написание и составление собственных концептов через `&&` и `||`
-- Как компилятор разрешает неоднозначность между ограниченными перегрузками
-- Пример `Cat != cat`: семантика равенства, типобезопасность и что значит «один и тот же тип»
+- Правка баланса с `apply_damage(swordsman, 2)` на `2.0f` молча удваивает урон вместо того, чтобы снять две единицы здоровья
+- TotW #148 Titus Winters и правило Google: перегружай, только если вызов читается без знания, какая перегрузка сработала
+- Лестница выбора: точное совпадение, продвижение, стандартное и пользовательское преобразование, и где начинается неоднозначность
+- `set_option("shadow_quality", "high")` уходит в перегрузку с `bool`, а предупреждение `C4800` спрятано за `/Wall`
+- Схлопывание набора в один параметр `std::string_view` и цена невладеющего представления
+- Один смысл, разные формы: `push_back(const T&)` против `push_back(T&&)`, 155 мс против 9,5 мс на миллионе путей к ассетам
+- Общий контракт: Core Guidelines C.163, `open(Gate&)` против `open(const char*)` и «магический» `bool` в `open_save`
+- `std::basic_string` как широкий, но цельный набор, и удалённый конструктор от `nullptr_t` в C++23
 
 ### Глава 4. История концептов
 
